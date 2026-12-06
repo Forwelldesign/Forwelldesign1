@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<title>Forwell | Международная дизайн-студия</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230E0E10'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' font-weight='700' font-style='italic' fill='%23D4B57B' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#0E0E10;--text:#F5F5F5;--muted:#B0B0B0;--accent:#D4B57B;--border:rgba(255,255,255,.08);--card:rgba(255,255,255,.02)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;background-image:radial-gradient(circle at 15% 50%,rgba(212,181,123,.04),transparent 40%),radial-gradient(circle at 85% 30%,rgba(255,255,255,.02),transparent 40%)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+.container{max-width:1400px;margin:0 auto;padding:0 30px}
+.reveal,.reveal-left,.reveal-right{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.js-hide{opacity:0;transform:translateY(50px)}
+.reveal-left.js-hide{opacity:0;transform:translateX(-50px)}
+.reveal-right.js-hide{opacity:0;transform:translateX(50px)}
+.reveal.js-hide.active,.reveal-left.js-hide.active,.reveal-right.js-hide.active{opacity:1!important;transform:none!important}
+header{position:fixed;top:0;width:100%;padding:14px 0;background:rgba(14,14,16,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:100}
+.nav-container{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;transition:transform .4s}
+.logo:hover{transform:translateY(-1px)}
+.logo-mark{width:48px;height:48px;flex-shrink:0;filter:drop-shadow(0 0 12px rgba(212,181,123,.35));transition:filter .4s,transform .4s}
+.logo:hover .logo-mark{filter:drop-shadow(0 0 22px rgba(212,181,123,.6));transform:rotate(-3deg)}
+.logo-mark svg{width:100%;height:100%;display:block}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;letter-spacing:1.5px;color:var(--text)}
+.logo-name span{color:var(--accent);font-style:italic}
+.logo-tagline{font-size:.55rem;font-weight:600;letter-spacing:3.5px;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.nav-links{display:flex;gap:30px}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:1px;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--accent);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding:130px 0 60px}
+.hero-subtitle{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:4px;margin-bottom:20px;font-size:.9rem}
+.hero h1{font-size:4rem;line-height:1.08;max-width:1000px;letter-spacing:-1.5px}
+.hero h1 i{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;border-radius:50px;transition:all .4s;text-transform:uppercase;letter-spacing:1px;font-size:.85rem;border:1px solid var(--text);position:relative;overflow:hidden;z-index:1;cursor:pointer}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);transition:.4s;z-index:-1}
+.btn:hover::before{left:0}
+.btn:hover{color:#000;border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 20px rgba(212,181,123,.3)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-outline:hover{background:var(--text);color:var(--bg);border-color:var(--text);box-shadow:none}
+.order-cta{max-width:900px;margin:35px auto 40px;padding:44px 36px;text-align:center;background:linear-gradient(135deg,rgba(212,181,123,.1),rgba(212,181,123,.02));border:1px solid rgba(212,181,123,.35);border-radius:32px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);position:relative;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.35),0 0 60px rgba(212,181,123,.08)}
+.order-cta>*{position:relative;z-index:1}
+.order-cta-kicker{display:inline-block;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:5px;font-size:.8rem;margin-bottom:18px}
+.order-cta-message{font-family:'Playfair Display',serif;font-size:1.85rem;line-height:1.4;color:var(--text);margin:0 auto 24px;max-width:780px;font-weight:600}
+.order-cta-message .accent{color:var(--accent);font-style:italic}
+.order-cta-mandatory{display:inline-flex;align-items:center;gap:8px;background:rgba(212,181,123,.14);border:1px solid rgba(212,181,123,.5);color:var(--accent);font-weight:800;font-size:.85rem;padding:9px 16px;border-radius:40px;margin-bottom:16px;text-transform:uppercase}
+.order-cta-btn{font-size:1.1rem!important;padding:22px 55px!important;background:var(--accent)!important;color:#000!important;border-color:var(--accent)!important;letter-spacing:2.5px;font-weight:800!important;border-radius:60px;animation:bp 2s infinite}
+.order-cta-btn::before{background:#fff!important}
+@keyframes bp{0%,100%{box-shadow:0 0 0 0 rgba(212,181,123,.45)}50%{box-shadow:0 0 0 14px rgba(212,181,123,0)}}
+.order-cta-note{color:var(--muted);font-size:.9rem;margin-top:16px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:15px;margin-top:10px}
+.team-section{background:rgba(255,255,255,.01);padding:100px 0;position:relative;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.team-section::before{content:'FORWELL';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:30vw;font-weight:800;color:rgba(212,181,123,.02);white-space:nowrap;pointer-events:none}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.team-text h2{font-size:3.2rem;margin-bottom:24px;color:#fff;line-height:1.1}
+.team-text h2 span{color:var(--accent)}
+.team-text p{font-size:1.05rem;color:var(--muted);margin-bottom:16px}
+.team-text b{color:var(--text)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:36px 24px;border-radius:16px;text-align:center;transition:.4s}
+.stat-card:hover{background:rgba(212,181,123,.05);transform:translateY(-5px);border-color:var(--accent)}
+.stat-number{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:800;color:var(--accent);margin-bottom:8px;line-height:1}
+.stat-desc{font-size:.95rem;color:var(--text);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.process-section{padding:110px 0;background:#08080A;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.process-header{text-align:center;margin-bottom:70px}
+.process-header h2{font-size:3.2rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:1px;line-height:1.2}
+.process-header h2 span{color:var(--accent)}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.process-card{background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:36px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;transition:.4s}
+.process-card:nth-child(even){background:var(--accent);border-color:var(--accent)}
+.process-card:nth-child(even) .process-num,.process-card:nth-child(even) .process-title{color:#0E0E10}
+.process-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.6);border-color:#fff}
+.process-num{font-size:4.5rem;font-weight:800;line-height:1;color:var(--accent);margin-bottom:16px;letter-spacing:-2px}
+.process-title{font-size:1.15rem;font-weight:700;color:#fff;line-height:1.4}
+.section{padding:110px 0}
+.section-header{margin-bottom:60px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.section-header h2{font-size:3.2rem;letter-spacing:-1px}
+.section-header p{color:var(--muted);max-width:400px;font-size:1.05rem}
+
+/* ИЗМЕНЕНО: пропорции под вертикальные фото 734x1104 и cover */
+.niches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.niche-card{background:var(--card);border-radius:20px;border:1px solid var(--border);transition:all .5s;display:flex;flex-direction:column;overflow:hidden;cursor:pointer}
+.niche-card:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 20px rgba(212,181,123,.3);border-color:var(--accent)}
+.niche-img-wrapper{width:100%;aspect-ratio:734/1104;overflow:hidden;background:#000;position:relative}
+.niche-img-wrapper img{width:100%;height:100%;object-fit:cover;background:#000;transition:transform .8s;opacity:.85}
+.niche-card:hover .niche-img-wrapper img{transform:scale(1.1);opacity:1}
+.niche-img-wrapper::after{content:'Подробнее';position:absolute;inset:0;background:rgba(212,181,123,.8);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:2px;opacity:0;transition:.4s}
+.niche-card:hover .niche-img-wrapper::after{opacity:1}
+.niche-content{padding:26px;display:flex;flex-direction:column;flex-grow:1}
+.niche-icon{font-size:1.3rem;color:var(--accent);margin-bottom:8px;font-family:'Playfair Display',serif;font-style:italic;font-weight:600}
+.niche-card h3{font-size:1.45rem;margin-bottom:4px;color:#fff}
+.niche-hook{font-size:.8rem;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:block}
+.niche-card p{color:var(--muted);font-size:1rem;line-height:1.55;margin-bottom:20px;flex-grow:1}
+.niche-price{font-weight:800;color:var(--text);font-size:1.1rem;border-top:1px solid var(--border);padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.niche-price span{color:var(--accent);font-size:1.2rem}
+
+/* ИЗМЕНЕНО: пропорции под вертикальные фото 734x1104 и cover */
+.portfolio-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.work-card{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--border);cursor:pointer;transition:.5s}
+.work-card.large{grid-column:span 8;aspect-ratio:734/1104}
+.work-card.medium{grid-column:span 4;aspect-ratio:734/1104}
+.work-card.small{grid-column:span 6;aspect-ratio:734/1104}
+.work-card img{width:100%;height:100%;object-fit:cover;background:#000;transition:.8s;display:block;opacity:.9}
+.work-card:hover img{transform:scale(1.08);opacity:1}
+.work-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.7),0 0 20px rgba(212,181,123,.3);border-color:var(--accent);z-index:2}
+.work-info{position:absolute;bottom:0;left:0;width:100%;padding:60px 26px 22px;background:linear-gradient(to top,rgba(14,14,16,.98),rgba(14,14,16,.6) 60%,transparent);color:#fff;opacity:0;transform:translateY(20px);transition:.4s}
+.work-card:hover .work-info{opacity:1;transform:translateY(0)}
+.work-info h3{font-size:1.5rem;color:#fff;margin-bottom:4px}
+.work-info p{color:var(--accent);text-transform:uppercase;font-size:.75rem;letter-spacing:2px;font-weight:700}
+
+.contacts{background:linear-gradient(to top,#0E0E10,#151515);padding:110px 0;text-align:center;border-top:1px solid var(--border)}
+.contacts h2{font-size:3.6rem;margin-bottom:20px;color:#fff}
+.contacts p{color:var(--muted);margin-bottom:44px;font-size:1.15rem;max-width:560px;margin-left:auto;margin-right:auto}
+.contacts .btn{background:var(--accent);border-color:var(--accent);color:#000}
+.contacts .btn::before{background:#fff}
+.contact-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact-note{font-size:.9rem;color:var(--muted);opacity:.8;margin-top:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;align-items:flex-start;justify-content:center;padding:20px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow-y:auto}
+.modal.active{display:flex}
+.modal-content{background:var(--bg);max-width:1200px;width:100%;margin:auto;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 30px 100px rgba(0,0,0,.8)}
+
+/* ИЗМЕНЕНО: пропорции под вертикальные фото 734x1104 и cover */
+.modal-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px;background:#000}
+.modal-gallery img{width:100%;aspect-ratio:734/1104;object-fit:cover;border-radius:10px;background:#111;transition:transform .4s}
+.modal-gallery img:hover{transform:scale(1.03)}
+
+.modal-body{padding:36px;display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:start}
+.modal-info-col h2{font-size:2.2rem;color:#fff;margin-bottom:8px;font-family:'Playfair Display',serif}
+.modal-hook{font-size:1rem;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:22px;display:block}
+.modal-description{color:#B0B0B0;font-size:1.1rem;line-height:1.75;margin-bottom:30px}
+.highlight{color:#fff;font-weight:700;background:linear-gradient(90deg,rgba(212,181,123,.2),rgba(212,181,123,0));padding:2px 6px;border-radius:4px;border-bottom:2px solid var(--accent)}
+.info-block{margin-bottom:30px}
+.info-block-title{font-size:1.15rem;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-weight:700;border-bottom:1px solid var(--border);padding-bottom:10px}
+.info-block-title i{color:var(--accent)}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feature-item{display:flex;align-items:flex-start;gap:10px;color:#ccc;font-size:.95rem}
+.feature-item i{color:var(--accent);font-size:1.05rem;margin-top:3px}
+.process-list{display:flex;flex-direction:column;gap:14px}
+.process-item{display:flex;gap:14px;align-items:flex-start}
+.process-num-modal{width:28px;height:28px;flex-shrink:0;background:rgba(212,181,123,.1);border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.process-text strong{color:#fff;display:block;margin-bottom:2px;font-size:.9rem}
+.modal-sidebar{background:rgba(255,255,255,.02);border:1px solid var(--border);padding:26px;border-radius:20px;display:flex;flex-direction:column;gap:16px;position:sticky;top:20px}
+.price-block{text-align:center}
+.modal-price-label{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.modal-price{font-size:2.2rem;font-weight:800;color:var(--accent);line-height:1.1}
+.time-block,.format-block{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid var(--border);padding:11px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:.9rem;text-align:center}
+.time-block i,.format-block i{color:var(--accent)}
+.guarantee-block{font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5;display:flex;align-items:center;gap:8px;justify-content:center}
+.guarantee-block i{color:#4ade80;font-size:1.1rem}
+.modal-sidebar .btn{width:100%;justify-content:center;padding:14px;font-size:.9rem}
+.modal-survey-note{display:flex;align-items:flex-start;gap:10px;background:rgba(212,181,123,.1);border:1px solid rgba(212,181,123,.45);border-radius:12px;padding:12px 14px;font-size:.85rem;line-height:1.45;color:#f0e6d2;text-align:left}
+.modal-survey-note i{color:var(--accent);font-size:1.1rem;margin-top:2px;flex-shrink:0}
+.close-btn{position:fixed;top:20px;right:20px;background:rgba(255,255,255,.15);color:#fff;border:1px solid var(--border);width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer;z-index:1010;display:flex;align-items:center;justify-content:center;transition:.3s;backdrop-filter:blur(10px);line-height:1}
+.close-btn:hover{transform:rotate(90deg);background:var(--accent);color:#000;border-color:var(--accent)}
+@media (max-width:1000px){
+.modal-body{grid-template-columns:1fr}
+.modal-sidebar{position:static}
+.features-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+.hero{padding:110px 0 50px;min-height:auto}
+.hero h1{font-size:2.6rem;line-height:1.1}
+.order-cta-message{font-size:1.25rem}
+.order-cta-btn{padding:18px 36px!important;font-size:1rem!important;width:100%;justify-content:center}
+.nav-links{display:none}
+.logo-mark{width:40px;height:40px}
+.logo-name{font-size:1.25rem}
+.logo-tagline{font-size:.5rem;letter-spacing:2.5px}
+.team-grid{grid-template-columns:1fr;gap:40px}
+.work-card.large,.work-card.medium,.work-card.small{grid-column:span 12;aspect-ratio:734/1104}
+.section-header{flex-direction:column;align-items:flex-start;gap:15px}
+.process-header h2{font-size:2rem}
+.process-grid{grid-template-columns:1fr}
+.process-card{padding:26px 20px;min-height:auto}
+.process-num{font-size:3.5rem}
+.process-title{font-size:1rem}
+.contacts h2{font-size:2.4rem}
+.modal-body{padding:20px}
+.modal-info-col h2{font-size:1.8rem}
+.btn{padding:14px 28px;font-size:.8rem}
+.container{padding:0 15px}
+.section{padding:80px 0}
+/* УДАЛЕНО: .niche-img-wrapper{height:200px} */
+}
+@media (max-width:600px){
+.hero h1{font-size:2.1rem}
+.contact-actions{flex-direction:column;align-items:center}
+.contact-actions .btn{width:100%}
+.modal{padding:10px}
+.modal-gallery{padding:10px;gap:8px;grid-template-columns:repeat(2,1fr)}
+.modal-body{padding:16px;gap:22px}
+.modal-sidebar{padding:18px;gap:13px}
+.close-btn{width:42px;height:42px;font-size:22px;top:12px;right:12px}
+}
+</style>
+<noscript><style>.reveal,.reveal-left,.reveal-right,.js-hide{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<header>
+<div class="container nav-container">
+<a href="#" class="logo">
+<span class="logo-mark">
+<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1E22"/><stop offset="100%" stop-color="#0A0A0C"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F0DDB5"/><stop offset="50%" stop-color="#D4B57B"/><stop offset="100%" stop-color="#9C8256"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="50" height="50" rx="13" fill="url(#bg)"/>
+<rect x="1" y="1" width="50" height="50" rx="13" fill="none" stroke="url(#gold)" stroke-width="1.4"/>
+<path d="M17 14H36V19H23V25H33V30H23V39H17V14Z" fill="url(#gold)"/>
+<circle cx="41" cy="14" r="2.4" fill="#D4B57B"/>
+</svg>
+</span>
+<span class="logo-text">
+<span class="logo-name">For<span>well</span></span>
+<span class="logo-tagline">Design Studio</span>
+</span>
+</a>
+<nav class="nav-links">
+<a href="#niches">Направления</a>
+<a href="#process">Процесс</a>
+<a href="#portfolio">Работы</a>
+<a href="#contact">Контакты</a>
+</nav>
+</div>
+</header>
+
+<section class="hero container">
+<div class="hero-subtitle reveal">Международная дизайн-студия</div>
+<h1 class="reveal">Создаем <i>визуальный код</i><br>для вашего бизнеса</h1>
+<div class="order-cta reveal">
+<div class="order-cta-kicker">✦ Начните здесь ✦</div>
+<p class="order-cta-message">Хотите заказать? Свяжитесь с нами, пройдя небольшой опрос по теме, которую хотите заказать — <span class="accent">это обязательный первый шаг, так наше общение будет быстрее.</span></p>
+<div class="order-cta-mandatory"><i class="fas fa-exclamation-circle"></i> Без опроса заказ не принимается</div>
+<a href="https://forms.yandex.ru/u/6b06f5ad97a377dab26c5b3a" target="_blank" rel="noopener" class="btn order-cta-btn">Пройти опрос</a>
+<div class="order-cta-note">Займёт всего 2 минуты · Обязательный шаг для старта работы</div>
+</div>
+<div class="hero-buttons reveal">
+<a href="#portfolio" class="btn btn-outline">Смотреть работы</a>
+<a href="#niches" class="btn btn-outline">Наши услуги</a>
+</div>
+</section>
+
+<section class="team-section">
+<div class="container team-grid">
+<div class="team-text reveal-left">
+<h2>Команда из <span>30 экспертов</span> со всего мира</h2>
+<p>За каждым нашим проектом стоит команда высококлассных специалистов. Наши дизайнеры и 3D-художники обучались за границей и работали в ведущих международных студиях.</p>
+<p>Мы свободно говорим на <b>10 иностранных языках</b>, сертифицированные эксперты <b>Adobe</b> и <b>Blender</b>.</p>
+</div>
+<div class="stats-grid reveal-right">
+<div class="stat-card"><div class="stat-number">30+</div><div class="stat-desc">Специалистов</div></div>
+<div class="stat-card"><div class="stat-number">10</div><div class="stat-desc">Языков</div></div>
+<div class="stat-card"><div class="stat-number">Adobe</div><div class="stat-desc">Эксперты</div></div>
+<div class="stat-card"><div class="stat-number">Top</div><div class="stat-desc">Обучение</div></div>
+</div>
+</div>
+</section>
+
+<section class="process-section" id="process">
+<div class="container">
+<div class="process-header reveal"><h2>Как происходит <span>сотрудничество</span></h2></div>
+<div class="process-grid">
+<div class="process-card reveal"><div class="process-num">01</div><div class="process-title">Вы проходите быстрый опрос</div></div>
+<div class="process-card reveal"><div class="process-num">02</div><div class="process-title">Мы связываемся с вами в соцсетях</div></div>
+<div class="process-card reveal"><div class="process-num">03</div><div class="process-title">Обговариваем все подробности и цену</div></div>
+<div class="process-card reveal"><div class="process-num">04</div><div class="process-title">Мы начинаем работу</div></div>
+<div class="process-card reveal"><div class="process-num">05</div><div class="process-title">Скидываем ваш готовый проект в соцсетях</div></div>
+</div>
+</div>
+</section>
+
+<section class="section container" id="niches">
+<div class="section-header reveal"><h2>Направления</h2><p>Полный цикл задач: от мелких деталей до глобальных проектов.</p></div>
+<div class="niches-grid" id="nichesGrid"></div>
+</section>
+
+<section class="section container" id="portfolio" style="padding-top:0">
+<div class="section-header reveal"><h2>Примеры работ</h2></div>
+<div class="portfolio-grid" id="portfolioGrid"></div>
+</section>
+
+<section class="contacts" id="contact">
+<div class="container reveal">
+<h2>Готовы начать?</h2>
+<p>Самый быстрый способ — пройти короткий опрос. Это займёт 2 минуты, и мы сразу перейдём к сути.</p>
+<div class="contact-actions">
+<a href="https://forms.yandex.ru/u/6b06f5ad97a377dab26c5b3a" target="_blank" rel="noopener" class="btn">Пройти опрос (2 мин)</a>
+</div>
+<p class="contact-note">После опроса мы свяжемся с вами в течение часа и предложим решение.</p>
+</div>
+</section>
+
+<div id="modal" class="modal">
+<button class="close-btn" onclick="closeModal()">&times;</button>
+<div class="modal-content">
+<div class="modal-gallery" id="modalGallery"></div>
+<div class="modal-body">
+<div class="modal-info-col">
+<h2 id="modalTitle"></h2>
+<span class="modal-hook" id="modalHook"></span>
+<div class="modal-description" id="modalDesc"></div>
+<div class="info-block">
+<div class="info-block-title"><i class="fas fa-gift"></i> Что вы получите</div>
+<div class="features-grid" id="modalFeatures"></div>
+</div>
+<div class="info-block">
+<div class="info-block-title"><i class="fas fa-tasks"></i> Как проходит работа</div>
+<div class="process-list" id="modalProcess"></div>
+</div>
+</div>
+<div class="modal-sidebar">
+<div class="price-block"><span class="modal-price-label">Стоимость</span><div class="modal-price" id="modalPrice"></div></div>
+<div class="time-block"><i class="fas fa-hourglass-half"></i><span id="modalTime"></span></div>
+<div class="format-block"><i class="fas fa-file-export"></i><span>Форматы: <span id="modalFormats"></span></span></div>
+<a href="https://forms.yandex.ru/u/6b06f5ad97a377dab26c5b3a" target="_blank" rel="noopener" class="btn">Пройти опрос на этот проект</a>
+<div class="modal-survey-note"><i class="fas fa-info-circle"></i><span>Работа начнётся только после прохождения короткого опроса (2 минуты)</span></div>
+<div class="guarantee-block"><i class="fas fa-shield-alt"></i><span>Гарантия: 3 круга бесплатных правок</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// ============ ПУТИ К ФОТО ============
+function P(n){return 'images/'+n+'.jpg';}
+
+// ============ 16 НАПРАВЛЕНИЙ — ПО 3 ФОТО КАЖДАЯ ============
+var NICHES=[
+{t:'3D Моделирование',h:'Объем, который продает',d:'Создаем <span class=\'highlight\'>реалистичные 3D-модели</span> любой сложности для рекламы, каталогов и маркетплейсов.',p:'от 5 000 ₽',tm:'от 3 до 7 дней',f:['3D-модель (BLEND, OBJ, FBX)','Реалистичные материалы','Студийное освещение','Рендеры в 4K','Прозрачный фон (PNG)','3 круга правок'],pr:['Опрос и референсы','Блокинг','Детальная проработка','Финальный рендер'],fm:'BLEND, OBJ, FBX, PNG, JPG',ph:['1','2','3']},
+{t:'Интерьеры и мебель',h:'Пространство для жизни',d:'Проектирование жилых и коммерческих пространств. <span class=\'highlight\'>Планировка, 3D-визуализация</span> и авторский надзор.',p:'от 1 500 ₽/м²',tm:'от 14 до 30 дней',f:['Обмерный план','3D-визуализация','Ведомость материалов','Рабочие чертежи','Авторский надзор','качественный дизайн'],pr:['Замеры и опрос','Планировка','3D-визуализация','Чертежи','Надзор'],fm:'PDF, JPG, DWG',ph:['4','5','6']},
+{t:'Одежда и мерч',h:'Стиль вашего бренда',d:'Уникальный стиль. <span class=\'highlight\'>Мудборды, принты</span> и графика для печати на одежде и аксессуарах.',p:'от 3 000 ₽',tm:'от 5 до 10 дней',f:['Мудборд','Принты в векторе','Технические лекала','Мокапы','Подбор тканей','Исходники'],pr:['Опрос','Мудборд','Графика','Мокапы','Сдача'],fm:'AI, EPS, PDF, PNG, PSD',ph:['7','8','8а']},
+{t:'Брендинг и Айдентика',h:'Лицо вашей компании',d:'Фирменный стиль с нуля. <span class=\'highlight\'>Логотип, брендбук, цвета</span> и дизайн упаковки.',p:'от 25 000 ₽',tm:'от 10 до 21 дня',f:['Логотип (3 концепции)','Цвета и шрифты','Брендбук','Визитки и бланки','Упаковка','Передача прав'],pr:['Опрос','Мудборд','3 концепции','Доработка','Брендбук'],fm:'AI, EPS, PDF, SVG, PSD',ph:['9','10','11']},
+{t:'Маркетплейсы',h:'Продажи в один клик',d:'<span class=\'highlight\'>Продающая инфографика</span> для Wildberries и Ozon. Анализ конкурентов и дизайн обложек.',p:'от 500 ₽/шт',tm:'от 1 до 3 дней',f:['Анализ конкурентов','Структура слайдов','Копирайтинг','Дизайн 5-7 слайдов','Адаптация','Исходники'],pr:['Анализ','Тексты','Дизайн','Согласование','Сдача'],fm:'PSD, PNG, JPG',ph:['12','13','14']},
+{t:'Оформление мероприятий',h:'Эстетика вашего праздника',d:'Полная визуальная концепция. <span class=\'highlight\'>Пригласительные, постеры</span> и концепт оформления зала.',p:'от 15 000 ₽',tm:'от 7 до 14 дней',f:['Концепция','Пригласительные','Афиши','Визуализация фотозоны','Подбор декора','Подрядчики'],pr:['Тематика','Мудборд','Полиграфия','Визуализация','Сопровождение'],fm:'AI, PDF, PNG, JPG',ph:['15','16','17']},
+{t:'Презентации',h:'Убеждайте с первого слайда',d:'Стильные презентации. <span class=\'highlight\'>Структурируем информацию</span> и визуализируем цифры.',p:'от 5 000 ₽',tm:'от 2 до 5 дней',f:['До 15 слайдов','Структурирование','Кастомная инфографика','Иконки и фото','Анимации','PPTX и PDF'],pr:['Опрос','Структура','Стиль','Верстка','Правки'],fm:'PPTX, PDF, Keynote',ph:['18','19','20']},
+{t:'Оформление документов',h:'Идеальный порядок в бумагах',d:'Профессиональное оформление. <span class=\'highlight\'>Коммерческие предложения, методички, отчеты</span>.',p:'от 2 000 ₽',tm:'от 1 до 3 дней',f:['Шаблон документа','Верстка страниц','Таблицы и схемы','Шрифты и отступы','Титульный лист','Экспорт в PDF'],pr:['Текст','Шаблон','Верстка','Корректировка','Сдача'],fm:'DOCX, PDF',ph:['21','22','23']},
+{t:'UI/UX Дизайн',h:'Удобство с прибылью',d:'Проектируем интерфейсы. <span class=\'highlight\'>Логика пользователя</span> и визуал для сайтов и приложений.',p:'от 40 000 ₽',tm:'от 14 до 30 дней',f:['Прототип','Главная','Внутренние','Адаптив','UI Kit','Макет'],pr:['Анализ','Прототип','Стиль','Экраны','Передача'],fm:'FIGMA, XD, PDF',ph:['24','25','26']},
+{t:'Полиграфия',h:'Ваша визитка на миллион',d:'Макеты для печати. <span class=\'highlight\'>Визитки, буклеты, меню, флаеры</span> по требованиям типографии.',p:'от 3 000 ₽',tm:'от 2 до 5 дней',f:['Лицевая и обратная','Логотип','Шрифты и цвета','Цветокоррекция','Подготовка','Мокап'],pr:['Информация','Макет','Правки','Подготовка','Передача'],fm:'AI, PDF, CDR, TIFF',ph:['27','28','29']},
+{t:'Моушн-дизайн',h:'Оживите свой бренд',d:'Анимация и видео. <span class=\'highlight\'>Логотипы, заставки, ролики</span> — удерживают внимание.',p:'от 10 000 ₽',tm:'от 5 до 14 дней',f:['Анимация логотипа','Заставки YouTube','Инфографика','Звук','MP4 HD/4K','Исходники'],pr:['Бренд и ТЗ','Раскадровка','Анимация','Правки','Сдача'],fm:'MP4, MOV, AEP',ph:['30','31','32']},
+{t:'Дизайн упаковки',h:'Упаковка, которую хочется взять',d:'Коробки, пакеты и этикетки. <span class=\'highlight\'>Выделяет товар на полке</span>.',p:'от 15 000 ₽',tm:'от 7 до 14 дней',f:['Конструктив','Лицевая','Оборот','3D-визуализация','Подготовка','Сопровождение'],pr:['Опрос','Конструктив','Дизайн','3D','Макет'],fm:'AI, PDF, EPS, DWG',ph:['33','34','35']},
+{t:'Оформление соцсетей',h:'Единый стиль во всем',d:'Визуальный стиль. <span class=\'highlight\'>Шаблоны постов, сторис, обложек</span>.',p:'от 8 000 ₽',tm:'от 3 до 7 дней',f:['Посты (до 10)','Сторис (до 5)','Обложки','Аватарка','Гайд','Исходники'],pr:['Анализ','Концепция','Шаблоны','Гайд','Сдача'],fm:'PSD, Figma, PNG, JPG',ph:['36','37','38']},
+{t:'Иллюстрация',h:'Уникальные образы',d:'Авторские рисунки. <span class=\'highlight\'>Векторные и растровые</span> иллюстрации для сайтов, рекламы и мерча.',p:'от 4 000 ₽',tm:'от 3 до 10 дней',f:['Поиск стиля','Отрисовка','Цвет','Детализация','Высокое разрешение','Прозрачный фон'],pr:['Опрос','Эскиз','Цвет','Детализация','Сдача'],fm:'AI, PSD, PNG, SVG',ph:['39','40','41']},
+{t:'Обработка фото',h:'Идеальный кадр',d:'Ретушь и цветокоррекция. <span class=\'highlight\'>Удаление фона, портреты</span> и фото для маркетплейсов.',p:'от 300 ₽/фото',tm:'от 1 до 2 дней',f:['Удаление фона','Цветокоррекция','Ретушь дефектов','Ретушь кожи','Резкость','Формат'],pr:['Исходники','Цветокоррекция','Ретушь','Фон','Сдача'],fm:'JPG, PNG, TIFF',ph:['42','43','44']},
+{t:'Наружная реклама',h:'Заметными издалека',d:'Баннеры и вывески. <span class=\'highlight\'>Читаются с любого расстояния</span> и учитывают все требования.',p:'от 5 000 ₽',tm:'от 2 до 5 дней',f:['Билборд 3х6','Вывеска','Транспорт','Крупный шрифт','Векторные лого','Файлы для печати'],pr:['Опрос','Макет','Согласование','Подготовка','Сдача'],fm:'PDF, AI, EPS, TIFF',ph:['45','46','47']}
+];
+
+// ============ ПРИМЕРЫ РАБОТ — ПО 3 ФОТО ============
+var PORTFOLIO=[
+{cls:'large',t:'Разработка логотипа',h:'Фирменный знак',d:'Фирменный знак для компании. Современная графика, работает и в масштабе билборда, и на визитке.',p:'от 10 000 ₽',tm:'от 3 до 5 дней',f:['Уникальный дизайн','Векторный формат','Цветовые варианты','Передача прав'],pr:['Опрос','Концепт','Отрисовка','Сдача'],fm:'AI, EPS, PDF, SVG, PSD',ph:['50','51','52'],cat:'Брендинг'},
+{cls:'medium',t:'Дизайн-проект',h:'Карточка товара',d:'Карточка товара для маркетплейса. Покупатель за 3 секунды понимает преимущества.',p:'от 500 ₽/шт',tm:'от 1 до 3 дней',f:['Анализ конкурентов','Структура','Продающие тексты','Дизайн обложки'],pr:['Анализ','Тексты','Дизайн','Сдача'],fm:'PSD, PNG, JPG',ph:['12','13','14'],cat:'Инфографика'},
+{cls:'small',t:'Графический постер',h:'Плакат',d:'Плакат для мероприятия. Авторская типографика и композиция.',p:'от 2 000 ₽',tm:'от 2 до 4 дней',f:['Креативная концепция','Подбор шрифтов','Подготовка к печати','Исходники'],pr:['Концепт','Дизайн','Подготовка','Сдача'],fm:'AI, PDF, PNG',ph:['27','28','29'],cat:'Полиграфия'},
+{cls:'small',t:'3D Визуализация',h:'Абстрактный рендер',d:'Свет, материалы и физика в Blender. Уникальные обложки и арты.',p:'Договорная',tm:'от 3 до 7 дней',f:['Сложное освещение','Материалы','Высокое разрешение','Исходники .blend'],pr:['Опрос','Моделинг','Рендер','Сдача'],fm:'BLEND, PNG, JPG',ph:['1','2','3'],cat:'Рендер'},
+{cls:'large',t:'Айдентика бренда',h:'Фирменный стиль',d:'Полный фирменный стиль: логотип, палитра, шрифты, носители.',p:'от 25 000 ₽',tm:'от 10 до 21 дня',f:['Логотип (3 концепции)','Цвета и шрифты','Брендбук','Носители','Упаковка','Передача прав'],pr:['Опрос','Концепция','Отрисовка','Брендбук','Сдача'],fm:'AI, EPS, PDF, SVG, PSD',ph:['9','10','11'],cat:'Брендинг'},
+{cls:'medium',t:'Дизайн упаковки',h:'Упаковка',d:'Упаковка привлекает внимание на полке. Конструктив, шрифты, иллюстрации.',p:'от 15 000 ₽',tm:'от 7 до 14 дней',f:['Конструктив','Лицевая','Оборот','3D-визуализация','Подготовка','Сопровождение'],pr:['Опрос','Конструктив','Дизайн','3D','Сдача'],fm:'AI, PDF, EPS, DWG',ph:['33','34','35'],cat:'Упаковка'},
+{cls:'small',t:'3D-сцена',h:'3D-визуализация продукта',d:'3D-визуализация продукта для каталога и рекламы.',p:'от 5 000 ₽',tm:'от 3 до 7 дней',f:['Реалистичная модель','Студийный свет','Рендеры 4K','Исходники .blend'],pr:['Опрос','Моделинг','Рендер','Сдача'],fm:'BLEND, PNG, JPG',ph:['1','2','3'],cat:'3D'},
+{cls:'small',t:'Полиграфия',h:'Печатный макет',d:'Макет для типографии: визитки, буклеты, меню, флаеры.',p:'от 3 000 ₽',tm:'от 2 до 5 дней',f:['Лицевая и обратная','Шрифты и цвета','Подготовка к печати','Мокап'],pr:['Опрос','Макет','Правки','Подготовка','Сдача'],fm:'AI, PDF, CDR, TIFF',ph:['27','28','29'],cat:'Печать'},
+{cls:'small',t:'Соцсети',h:'Оформление профиля',d:'Визуальный стиль соцсетей: шаблоны постов, сторис, обложки.',p:'от 8 000 ₽',tm:'от 3 до 7 дней',f:['Посты (до 10)','Сторис (до 5)','Обложки','Гайд по стилю','Исходники'],pr:['Анализ','Концепция','Дизайн','Гайд','Сдача'],fm:'PSD, Figma, PNG, JPG',ph:['36','37','38'],cat:'SMM'},
+{cls:'small',t:'Мерч',h:'Дизайн одежды',d:'Дизайн одежды и мерча: принты, вышивка, мокапы.',p:'от 3 000 ₽',tm:'от 5 до 10 дней',f:['Мудборд','Принты','Мокапы','Технические лекала','Исходники'],pr:['Опрос','Мудборд','Принты','Мокапы','Сдача'],fm:'AI, EPS, PDF, PNG, PSD',ph:['7','8','8a'],cat:'Одежда'},
+{cls:'small',t:'Иллюстрация',h:'Авторский арт',d:'Авторская иллюстрация для сайта, рекламы или мерча.',p:'от 4 000 ₽',tm:'от 3 до 10 дней',f:['Разработка стиля','Отрисовка','Цвет','Детализация','Высокое разрешение'],pr:['Опрос','Эскиз','Отрисовка','Детализация','Сдача'],fm:'AI, PSD, PNG, SVG',ph:['39','40','41'],cat:'Арт'}
+];
+
+// ============ РЕНДЕР НАПРАВЛЕНИЙ ============
+var ng=document.getElementById('nichesGrid');
+NICHES.forEach(function(n,i){
+  var c=document.createElement('div');
+  c.className='niche-card reveal';
+  c.innerHTML='<div class="niche-img-wrapper"><img src="'+P(n.ph[0])+'" alt="'+n.t+'" loading="lazy"></div>'+
+    '<div class="niche-content"><div class="niche-icon">'+(i<9?'0':'')+(i+1)+'</div>'+
+    '<h3>'+n.t+'</h3><span class="niche-hook">'+n.h+'</span>'+
+    '<p>'+n.d.replace(/<[^>]+>/g,'').substring(0,90)+'...</p>'+
+    '<div class="niche-price">Стоимость: <span>'+n.p+'</span></div></div>';
+  c.addEventListener('click',function(){openModal(n.t,n.h,n.d,n.p,n.tm,n.f,n.pr,n.fm,n.ph);});
+  ng.appendChild(c);
+});
+
+// ============ РЕНДЕР ПОРТФОЛИО ============
+var pg=document.getElementById('portfolioGrid');
+PORTFOLIO.forEach(function(w){
+  var c=document.createElement('div');
+  c.className='work-card '+w.cls+' reveal';
+  c.innerHTML='<img src="'+P(w.ph[0])+'" alt="'+w.t+'" loading="lazy">'+
+    '<div class="work-info"><h3>'+w.t+'</h3><p>'+w.cat+'</p></div>';
+  c.addEventListener('click',function(){openModal(w.t,w.h,w.d,w.p,w.tm,w.f,w.pr,w.fm,w.ph);});
+  pg.appendChild(c);
+});
+
+// ============ МОДАЛКА ============
+function openModal(title,hook,desc,price,time,features,process,formats,photos){
+  document.getElementById('modalTitle').innerText=title;
+  document.getElementById('modalHook').innerText=hook;
+  document.getElementById('modalDesc').innerHTML=desc;
+  document.getElementById('modalPrice').innerText=price;
+  document.getElementById('modalTime').innerText='Срок: '+time;
+  document.getElementById('modalFormats').innerText=formats;
+  var g=document.getElementById('modalGallery');
+  g.innerHTML='';
+  photos.forEach(function(n){
+    var img=document.createElement('img');
+    img.src=P(n);img.loading='lazy';img.alt=title;
+    g.appendChild(img);
+  });
+  var fl=document.getElementById('modalFeatures');
+  fl.innerHTML='';
+  features.forEach(function(f){
+    var item=document.createElement('div');
+    item.className='feature-item';
+    item.innerHTML='<i class="fas fa-check-circle"></i> <span>'+f+'</span>';
+    fl.appendChild(item);
+  });
+  var pl=document.getElementById('modalProcess');
+  pl.innerHTML='';
+  process.forEach(function(s,i){
+    var item=document.createElement('div');
+    item.className='process-item';
+    item.innerHTML='<div class="process-num-modal">'+(i+1)+'</div><div class="process-text"><strong>'+s+'</strong></div>';
+    pl.appendChild(item);
+  });
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeModal();
+});
+
+// ============ АНИМАЦИИ (failsafe) ============
+(function(){
+  var els=document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  els.forEach(function(el){el.classList.add('js-hide');});
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target);}
+      });
+    },{threshold:0.1});
+    els.forEach(function(el){obs.observe(el);});
+    setTimeout(function(){
+      els.forEach(function(el){
+        if(!el.classList.contains('active')){
+          var r=el.getBoundingClientRect();
+          if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('active');
+        }
+      });
+    },2000);
+  }else{
+    els.forEach(function(el){el.classList.remove('js-hide');});
+  }
+})();
+</script>
+</body>
+</html>
